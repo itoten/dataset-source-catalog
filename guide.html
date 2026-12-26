@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>公式資料の判定ガイド / Source officialness guide — Dataset Source Catalog</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f6b'/%3E%3Cpath d='M12 8H8v16h4M20 8h4v16h-4' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap">
+<style>
+/* The officialness guide, sections 2-4, for readers of the catalog (chair 12-12: the basis for official and not official must be findable).
+   Faithful excerpt of the guide the AI readers and checks use; internal tool names and paths removed. Source: guide sections 2-4. */
+:root {
+  --bg: #f4f5f2; --panel: #ffffff; --fg: #1a1f1c; --muted: #58615c; --line: #d9dfda; --soft: #eef1ed; --accent: #1f5f6b; --accent-soft: #e2eff1;
+  --f-body: "IBM Plex Sans", "IBM Plex Sans JP", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --f-head: "Source Serif 4", "IBM Plex Sans JP", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121614; --panel: #1a201d; --fg: #e4e9e5; --muted: #9ba7a0; --line: #2e3833; --soft: #222925; --accent: #7cc4d0; --accent-soft: #1b2f33; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #121614; --panel: #1a201d; --fg: #e4e9e5; --muted: #9ba7a0; --line: #2e3833; --soft: #222925; --accent: #7cc4d0; --accent-soft: #1b2f33; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15.5px/1.75 var(--f-body); }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 28px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+.top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+.lang a { margin-left: 10px; }
+h1 { font: 650 28px/1.3 var(--f-head); margin: 18px 0 6px; text-wrap: balance; }
+h2 { font: 650 21px/1.35 var(--f-head); margin: 34px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
+h3 { font: 600 16px var(--f-body); margin: 20px 0 4px; }
+.lead { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px; }
+section.l { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 22px 22px; margin-top: 22px; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; text-align: left; }
+th { background: var(--soft); font-weight: 600; }
+ul { padding-left: 1.3em; } li { margin: 4px 0; }
+.r { font-weight: 600; color: var(--accent); }
+.note { color: var(--muted); font-size: 13.5px; }
+code { font-size: 13px; background: var(--soft); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="index.html">← Dataset Source Catalog</a><span class="lang"><a href="#ja">日本語</a><a href="#en">English</a></span></div>
+
+<section class="l" id="ja" lang="ja">
+<h1>公式資料の判定ガイド</h1>
+<p class="lead">このカタログが資料を公式と判断するときの基準です（AI の読み手と点検に使っている文書の抜粋）。</p>
+
+<h2>1. 「公式」とは</h2>
+<p>公式かどうかは、ウェブサイトではなく<strong>記述</strong>ごとに決まります。保存した本文から、その取得日の時点で、その記述をデータセットの作成者、作成者が指名した者、またはその公開物を自ら配布している者が書いたと分かるとき、その記述は公式です。1つのページが、ある種類の記述については公式で、別の種類の記述については公式でない、ということもあります。</p>
+<div class="tw"><table>
+<tr><th>記述</th><th>公式となるとき</th><th>次のものからは決して公式にならない</th></tr>
+<tr><td>どのデータセットか・名前</td><td>2 の判定ルートのどれかが成り立ち、ページがこのコーパスを説明している</td><td>名前が一致するだけ（CASIA）</td></tr>
+<tr><td>件数・時間・話者数</td><td>公式の資料がその数を述べている。数の範囲（集めた時点／配布物／一部分／プロジェクト全体）と、<strong>書かれていれば</strong>版を記録する（書かれていなければ「版は不明」）</td><td>兄弟データセットと共通の見出しの数を、そのデータセット自身の数として使ったもの</td></tr>
+<tr><td>ライセンス・利用条件</td><td>作成者、またはファイルを自ら配布している配布者による、<strong>データ</strong>についての文やファイル</td><td>ファイルを配布していないホストのプラットフォーム上の表示、論文のライセンス、コードの LICENSE、サイトのフッター</td></tr>
+<tr><td>入手方法</td><td>ファイルを配布しているページ、または申請の手順を示すページ（取得日付き）。論文は過去の入手方法しか示さない</td><td>論文に載った古い URL を、今の入手先として使ったもの</td></tr>
+</table></div>
+<p>食い違う2つの公式の記述は、<strong>両方とも残し</strong>、食い違いとして印を付けます。どちらか一方を選ぶことはしません。版は、本文がその版を特定しているときだけ割り当てます。</p>
+
+<h2>2. 判定ルート（1つ当てはまれば十分。2つのページが関わるときは、両方から引用する）</h2>
+<ul>
+<li><span class="r">A. 作成者の論文。</span>著者がデータセットを作った、または公開した論文。引用するのは、著者が作った・公開したことを示す文です（「X を提示する／集めた／紹介する／公開する」、または著者がそのコーパスを録音したり注釈を付けたりしたことを述べる要旨。例：Schuller 2009 AVIC）。この動詞の並びは例であり、決まりではありません。同じ作成者の後の論文も、それが説明している範囲で数えます（CEMO）。データセットを使っているだけ、または概観しているだけの論文は数えません。</li>
+<li><span class="r">B. 指定された公開場所。</span>公式の資料が、<strong>まさにこの場所</strong>（URL、DOI、レコード ID）を、<strong>この素材</strong>の公開場所として挙げている。引用するのは、公式の資料の中の指定している文と、公開場所側のデータセットの見出しです。リンクの目的を読みます。ツールやコードへのリンクは、データへのリンクではありません（EMNS-DCT）。取得時に記録されたリダイレクトは、同じ場所として扱います。逆向きのリンクは要りません。B はどのデータセットかと入手方法を示します。ライセンスには、それとは別に、データについての文が必要です。</li>
+<li><span class="r">C. 作成者の一致。</span>ページが、別の公式の資料で作成者とされている人または団体を、自分の作成者として示している（署名、寄稿者の表示、生のメタデータにあるアップロード者名）。そして同じコーパスを説明している。両方を引用します。所属機関の文字列だけ（「所属：X 大学」）は手がかりであって、一致ではありません。</li>
+<li><span class="r">D. 配布機関のレコード。</span>自前の識別子でファイルを配布またはライセンスしているホスト（OpenSLR の「Identifier: SLRn」、AI Hub の <code>dataSetSn</code>、ChineseLDC の「资源序列号」、LDC や ELRA のカタログ番号）。一般的なリポジトリへの登録（Zenodo、Mendeley、Figshare、Hugging Face、GitHub）は配布機関のレコードでは<strong>ありません</strong>。それらは B、C、S で判定します。引用するのは、識別子と、そのレコードが何を提供しているかです。論文へのリンクは要らず、論文があってもなくてもレコードは当てはまります。このレコード自身の条件として書かれたライセンスは、<strong>そのレコードが配布しているパッケージについて</strong>公式です。アーカイブされた取得も、その取得日とともに数えます（過去の範囲として）。</li>
+<li><span class="r">S. 自身による公開。</span>ページが、名前のある人、研究室、または組織のアカウント（アカウント名や組織名を名前として数える）によるデータセットの公開であると、自ら示している（「I introduce…」「We are pleased to release…」「This repository contains the X dataset」、またはファイルを置いているか入手方法を示している登録の Authors／Creators 欄）。反対の根拠がなく、しかも、<strong>この素材について別の場所を挙げている公式の資料がない</strong>。引用するのは、公開を示す文または欄と、作成者の名前です。保存した公式の資料が別の場所や別の作成者を挙げているときは、判断保留に下がります。</li>
+</ul>
+<h3>補足</h3>
+<ul>
+<li>複数のデータセットを扱うページ（研究室の一覧表、Hugging Face のコレクション）は、名前ごとにデータセット単位で判定します。</li>
+<li>サイト全体の利用規約のページ（AI Hub の <code>usagepolicy.do</code>）は、公式のデータセットのページがそこへリンクしているとき、そのホストの一般的な条件について公式です（ルート B）。データセットそのものの名前を挙げることはありません。</li>
+</ul>
+
+<h2>3. 反対の根拠（それぞれ引用し、文脈の中で読む）</h2>
+<p class="note">このカタログで「使わなかった資料」や「公式ではない」とされたリンクの多くは、次のどれかによるものです。</p>
+<ul>
+<li><span class="r">G1 別のもの。</span>ページが別のコーパスを説明している（話者数やモダリティが違う、兄弟データセット）。または、データセットを使っている・引用している・概観しているだけ。結果：このデータセットにとっては<strong>二次資料（公式ではない）</strong>。</li>
+<li><span class="r">G2 コピー・派生。</span>ページまたはそのメタデータが、別の出どころからコピー、改変、再アップロード、フォークしたと述べている。または、生の項目が親を挙げている（<code>source_datasets</code>）。結果：親にとっては<strong>二次資料</strong>。自分のものとして判定されるときは、自分で加えた部分については公式のままです。次の3つは G2 では<strong>ありません</strong>：
+  <ul>
+  <li>配布者が提供しているダウンロード用のミラー（「近いミラーを使ってください」）；</li>
+  <li>作成者自身による一部分（同じ作成者による Timers and Such の「Real subset only」。その一部分について公式）；</li>
+  <li>新しいデータセットの元になった系譜（「OV-MERD は MER2023 から派生した」は、OV-MERD に反する内容ではない）。</li>
+  </ul></li>
+<li><span class="r">G3 場所の食い違い。</span>公式の資料がこの素材の場所を L としているのに、ページは L′ にあり、両者をつなぐ保存済みのリダイレクトや告知がない。コピーされた文字列（読み込み用のパス、NOTICE の著作権表示、引用）は両者をつなぎません。忠実なコピーはそれらをすべて保つからです。結果：二次資料ではなく<strong>判断保留</strong>。</li>
+<li><span class="r">G4 範囲。</span>ページのライセンスがコード、論文、サイトを対象にしている。またはファイルを置いていないホストのライセンス表示。データセット自身の数の横にプロジェクト全体の合計を書いている、または実際に配布される狭い部分の横にコーパス全体の合計を書いている。結果：<strong>その記述だけを狭める</strong>。ページのほかの部分は公式のままです。</li>
+</ul>
+<h3>それだけでは根拠にならないもの</h3>
+<ul>
+<li>逆向きのリンクがないこと；</li>
+<li>配布者に論文へのリンクがないこと；</li>
+<li>ライセンスの横にある入手の手続き（この2つは両立する）；</li>
+<li>「公開日」と「作成日」の間の日付のずれ；</li>
+<li><code>.com</code> のドメイン；</li>
+<li>クッキーの案内や方法の説明にある「we use」という言葉。</li>
+</ul>
+</section>
+
+<section class="l" id="en" lang="en">
+<h1>Source officialness guide</h1>
+<p class="lead">The criteria this catalog uses to judge a source official (an excerpt of the document used by the AI readers and the checks).</p>
+
+<h2>1. What "official" means</h2>
+<p>Officialness belongs to a <strong>statement</strong>, not to a website. A statement is official when stored text, at its capture date, shows that it was made by the dataset's creators, or by a party that the creators named or that itself distributes the release. One page can be official for one kind of statement and not for another.</p>
+<div class="tw"><table>
+<tr><th>Statement</th><th>Official when</th><th>Never official from</th></tr>
+<tr><td>Identity / name</td><td>a route in section 2 holds and the page describes this corpus</td><td>a matching name alone (CASIA)</td></tr>
+<tr><td>Counts, hours, speakers</td><td>an official source states the count; record its scope (as collected / as distributed / subset / project) and its version <strong>when stated</strong> ("version unknown" otherwise)</td><td>headers shared by sibling datasets, used as the dataset's own count</td></tr>
+<tr><td>Licence / terms</td><td>a sentence or file about the <strong>data</strong> by the creators, or by a distributor that itself delivers the files</td><td>a platform badge on a host that does not deliver the files; an article licence; a code LICENSE; a site footer</td></tr>
+<tr><td>Access</td><td>the page that delivers the files or gives the request procedure, dated by capture. A paper gives historical access only.</td><td>a paper's old URL used as current access</td></tr>
+</table></div>
+<p>Two official statements that disagree are <strong>both kept</strong> and marked as a conflict. Never pick one. Assign versions only where the text identifies them.</p>
+
+<h2>2. Evidence routes (one is enough; quote both sides where two pages are involved)</h2>
+<ul>
+<li><span class="r">A. Creators' paper.</span> A paper whose authors created or released the dataset. Quote: the sentence that shows the authors made or released it ("we present/collect/introduce/release X", or an abstract that describes their recording or annotation of the corpus, e.g. Schuller 2009 AVIC); the verb list is an example, not a rule. A later paper by the same creators counts for what it describes (CEMO). A paper that only uses or surveys the dataset does not count.</li>
+<li><span class="r">B. Designated location.</span> An official source names <strong>this exact location</strong> (URL, DOI or record ID) as where <strong>this material</strong> is released. Quote: the naming sentence in the official source, and the dataset heading on the target. Read the purpose of the link: a link to a tool or to code is not a link to the data (EMNS-DCT). A redirect recorded when the page was fetched counts as the same location. No backlink is needed. B gives identity and access. A licence still needs its own data sentence.</li>
+<li><span class="r">C. Creator match.</span> The page attributes itself to a person or group that another official source names as a creator (byline, contributor credit, uploader name in raw metadata), and it describes the same corpus. Quote both. An institution string alone ("Institutions: X University") is a clue, not a match.</li>
+<li><span class="r">D. Distributor record.</span> A host that delivers or licenses the files under its own identifier (OpenSLR "Identifier: SLRn", AI Hub <code>dataSetSn</code>, ChineseLDC "资源序列号", an LDC/ELRA catalogue number). A general repository deposit (Zenodo, Mendeley, Figshare, Hugging Face, GitHub) is NOT a distributor record: judge it under B, C or S. Quote: the identifier and what the record provides. No paper link is needed, and the record qualifies whether or not a paper exists. A licence stated as this record's own terms is official <strong>for the package it distributes</strong>. An archived capture counts with its capture date (historical scope).</li>
+<li><span class="r">S. Self-release.</span> The page presents itself as the release of the dataset ("I introduce…", "We are pleased to release…", "This repository contains the X dataset", an Authors/Creators field on a deposit that hosts the files or gives access) by a named person, lab or organisation account (the account or organisation name counts as the name), there is no ground against, and <strong>no official source names a different location</strong> for this material. Quote: the self-release sentence or field, and the creator names. It drops to undecided when a stored official source names a different location or different creators.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>A page about several datasets (a lab overview table, a Hugging Face collection) is judged per dataset by name.</li>
+<li>A site-wide terms page (AI Hub <code>usagepolicy.do</code>) is official for the host's general terms when an official dataset page links to it (route B). It never names the dataset itself.</li>
+</ul>
+
+<h2>3. Grounds against (each must be quoted and read in its context)</h2>
+<p class="note">Most links this catalog lists as "not used" or "not official" fall under one of these.</p>
+<ul>
+<li><span class="r">G1 Wrong entity.</span> The page describes a different corpus (another speaker count or modality, a sibling dataset), or it only uses, cites or surveys the dataset. Result: <strong>secondary</strong> for this dataset.</li>
+<li><span class="r">G2 Copy or derived.</span> The page or its metadata says it is copied, adapted, re-uploaded or forked from another source, or a raw field names a parent (<code>source_datasets</code>). Result: <strong>secondary</strong> for the parent. It stays official for its own added material if it is judged as its own subject. Three things are <strong>not</strong> G2:
+  <ul>
+  <li>download mirrors offered by the distributor ("use a mirror closer to you");</li>
+  <li>a creator's own subset (Timers and Such "Real subset only" by the same creator, which is official for the subset);</li>
+  <li>a new dataset's upstream lineage ("OV-MERD is derived from MER2023" says nothing against OV-MERD).</li>
+  </ul></li>
+<li><span class="r">G3 Location conflict.</span> An official source names location L for this material, the page is at L′, and no stored redirect or notice joins them. Copied strings (a loader path, a NOTICE copyright, a citation) do not join them, because a faithful copy keeps all of them. Result: <strong>undecided</strong>, not secondary.</li>
+<li><span class="r">G4 Scope.</span> The page has a licence that covers code, the article or the site, or a licence label on a host that does not hold the files. It may also give a project total beside the dataset's own figure, or a corpus total beside a narrower delivered part. Result: <strong>narrows only that statement</strong>; the rest of the page stays official.</li>
+</ul>
+<h3>Things that are not grounds by themselves</h3>
+<ul>
+<li>a missing backlink;</li>
+<li>a missing paper link to a distributor;</li>
+<li>an access gate next to a licence (the two can coexist);</li>
+<li>a date gap between "Published" and "Created";</li>
+<li>a <code>.com</code> domain;</li>
+<li>the words "we use" in cookie banners or methods.</li>
+</ul>
+</section>
+</div>
+</body>
+</html>
